@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright (C) 2026 The NyquistOS Project
+
+# ZAQE P30 kernel (Android Common Kernel), in the layout of
+# device/zaqe/p30-kernel:
+#
+#   tools/bazel run \
+#       --inject_repository=nyquist_module_signing_key=<dir> \
+#       --//devices/zaqe/p30:module_signing_key=@nyquist_module_signing_key//:signing_key.pem \
+#       //devices/zaqe/p30:zaqe_p30_dist -- --dest_dir=<dir>
+#
+# The kernel only loads modules signed with the module signing key of the
+# build (CONFIG_MODULE_SIG_FORCE). The key is not part of the sources; see
+# README.md for how to provide one. Without it the build stops.
+#
+# The modules are stripped of debug info and signed by the kernel build.
+# Stripping drops the signature: device/zaqe/p30 must install them as they
+# are (BOARD_DO_NOT_STRIP_VENDOR_MODULES and
+# BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES).
+
+load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
+load("//build/kernel/kleaf:fail.bzl", "fail_rule")
+load("//build/kernel/kleaf:kernel.bzl", "dtbo_image", "kernel_build")
+load("//common:bazel/modules.bzl", "get_gki_modules_list", "get_kunit_modules_list")
+
+# The module signing key: a PEM file with the private key and its X.509
+# certificate, as CONFIG_MODULE_SIG_KEY expects.
+label_flag(
+    name = "module_signing_key",
+    build_setting_default = ":no_module_signing_key",
+)
+
+fail_rule(
+    name = "no_module_signing_key",
+    message = """
+No module signing key. Pass one with
+    --inject_repository=nyquist_module_signing_key=<dir>
+    --//devices/zaqe/p30:module_signing_key=@nyquist_module_signing_key//:signing_key.pem
+See devices/zaqe/p30/README.md.""",
+)
+
+_DTB = "arch/arm64/boot/dts/mediatek/mt6765-zaqe-p30.dtb"
+
+_DTBO = "arch/arm64/boot/dts/mediatek/mt6765-zaqe-p30-lk.dtbo"
+
+# Modules of the device, beyond the GKI ones. Their partition and load
+# order are set by the modules.* lists of this package.
+_MODULE_OUTS = [
+    # keep sorted
+    "drivers/clk/mediatek/clk-mt6765-cam.ko",
+    "drivers/clk/mediatek/clk-mt6765-img.ko",
+    "drivers/clk/mediatek/clk-mt6765-mm.ko",
+    "drivers/clk/mediatek/clk-mt6765-vcodec.ko",
+    "drivers/iio/adc/mt6359-auxadc.ko",
+    "drivers/input/keyboard/mtk-pmic-keys.ko",
+    "drivers/mfd/mt6397.ko",
+    "drivers/mmc/host/cqhci.ko",
+    "drivers/mmc/host/mmc_hsq.ko",
+    "drivers/mmc/host/mtk-sd.ko",
+    "drivers/phy/mediatek/phy-mtk-tphy.ko",
+    "drivers/pinctrl/mediatek/mtk-eint.ko",
+    "drivers/pinctrl/mediatek/pinctrl-mt6765.ko",
+    "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.ko",
+    "drivers/pinctrl/mediatek/pinctrl-paris.ko",
+    "drivers/regulator/mt6357-regulator.ko",
+    "drivers/rtc/rtc-mt6397.ko",
+    "drivers/soc/mediatek/mtk-pmic-wrap.ko",
+    "drivers/usb/musb/mediatek.ko",
+    "drivers/usb/musb/musb_hdrc.ko",
+    "drivers/usb/phy/phy-generic.ko",
+    "drivers/watchdog/mtk_wdt.ko",
+]
+
+kernel_build(
+    name = "zaqe_p30",
+    srcs = ["//common:common_kernel_sources"],
+    outs = [
+        ".config",
+        "Image",
+        "Image.gz",
+        "System.map",
+        "modules.builtin",
+        "modules.builtin.modinfo",
+        "vmlinux",
+        "vmlinux.symvers",
+        _DTB,
+        _DTBO,
+    ],
+    arch = "arm64",
+    defconfig = "//common:arch/arm64/configs/gki_defconfig",
+    kmi_symbol_list_strict_mode = False,
+    make_goals = [
+        "Image",
+        "Image.gz",
+        "modules",
+        "mediatek/mt6765-zaqe-p30.dtb",
+        "mediatek/mt6765-zaqe-p30-lk.dtbo",
+    ],
+    makefile = "//common:Makefile",
+    module_implicit_outs = get_kunit_modules_list("arm64"),
+    module_outs = get_gki_modules_list("arm64") + _MODULE_OUTS,
+    module_signing_key = ":module_signing_key",
+    pre_defconfig_fragments = ["//common:arch/arm64/configs/zaqe_p30_gki.fragment"],
+    strip_modules = True,
+    trim_nonlisted_kmi = False,
+)
+
+# The SoC device tree in a DT table, for the vendor_boot dtb section. LK
+# boots the first entry.
+dtbo_image(
+    name = "zaqe_p30_dtb",
+    srcs = [":zaqe_p30/" + _DTB],
+    out = "dtb/mt6765-zaqe-p30.dtb",
+)
+
+# The LK overlay as the only entry, id 0, of the dtbo partition image.
+dtbo_image(
+    name = "zaqe_p30_dtbo",
+    srcs = [":zaqe_p30/" + _DTBO],
+    out = "dtbo.img",
+)
+
+_LISTS = [
+    "modules.system_dlkm",
+    "modules.vendor_dlkm",
+    "modules.vendor_dlkm.noload",
+    "modules.vendor_ramdisk",
+    "modules.vendor_ramdisk.recovery",
+]
+
+sh_binary(
+    name = "zaqe_p30_dist",
+    srcs = ["dist.sh"],
+    args = [
+        "--build",
+        "$(rootpaths :zaqe_p30)",
+        "--config",
+        "$(rootpath :zaqe_p30/.config)",
+        "--dtb",
+        "$(rootpath :zaqe_p30_dtb)",
+        "--dtbo",
+        "$(rootpath :zaqe_p30_dtbo)",
+        "--lists",
+        "$(rootpath modules.vendor_ramdisk)",
+    ],
+    data = _LISTS + [
+        ":zaqe_p30",
+        ":zaqe_p30/.config",
+        ":zaqe_p30_dtb",
+        ":zaqe_p30_dtbo",
+    ],
+)
