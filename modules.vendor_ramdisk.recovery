@@ -33,3 +33,5 @@ musb_hdrc.ko
 mediatek.ko
 mtk-pmic-keys.ko
 rotary_encoder.ko
+mt6577_auxadc.ko
+auxadc_thermal.ko
