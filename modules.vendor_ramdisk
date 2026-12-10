@@ -14,6 +14,7 @@ mtk-pmic-wrap.ko
 mt6397.ko
 mt6357-regulator.ko
 i2c-mt65xx.ko
+nvmem_mtk-efuse.ko
 cqhci.ko
 mmc_hsq.ko
 mtk-sd.ko
