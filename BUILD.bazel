@@ -49,8 +49,11 @@ _MODULE_OUTS = [
     # keep sorted
     "drivers/clk/mediatek/clk-mt6765-cam.ko",
     "drivers/clk/mediatek/clk-mt6765-img.ko",
+    "drivers/clk/mediatek/clk-mt6765-mcu.ko",
     "drivers/clk/mediatek/clk-mt6765-mm.ko",
     "drivers/clk/mediatek/clk-mt6765-vcodec.ko",
+    "drivers/cpufreq/mediatek-cpufreq.ko",
+    "drivers/devfreq/mtk-cci-devfreq.ko",
     "drivers/gpu/drm/display/drm_display_helper.ko",
     "drivers/gpu/drm/mediatek/mediatek-drm.ko",
     "drivers/gpu/drm/panel/panel-ilitek-ili9806e.ko",

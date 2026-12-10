@@ -35,3 +35,6 @@ mtk-pmic-keys.ko
 rotary_encoder.ko
 mt6577_auxadc.ko
 auxadc_thermal.ko
+clk-mt6765-mcu.ko
+mtk-cci-devfreq.ko
+mediatek-cpufreq.ko
