@@ -54,6 +54,7 @@ _MODULE_OUTS = [
     "drivers/gpu/drm/display/drm_display_helper.ko",
     "drivers/gpu/drm/mediatek/mediatek-drm.ko",
     "drivers/gpu/drm/panel/panel-ilitek-ili9806e.ko",
+    "drivers/i2c/busses/i2c-mt65xx.ko",
     "drivers/iio/accel/msa311.ko",
     "drivers/iio/adc/mt6359-auxadc.ko",
     "drivers/iio/buffer/industrialio-triggered-buffer.ko",
