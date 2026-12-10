@@ -2,6 +2,8 @@ clk-mt6765-mm.ko
 clk-mt6765-img.ko
 clk-mt6765-cam.ko
 clk-mt6765-vcodec.ko
+mtk-cmdq-mailbox.ko
+mtk-cmdq-helper.ko
 mtk-mmsys.ko
 mtk-eint.ko
 pinctrl-mtk-common-v2.ko
@@ -16,7 +18,13 @@ mmc_hsq.ko
 mtk-sd.ko
 mtk-smi.ko
 mtk_iommu.ko
-mtk-cmdq-mailbox.ko
+mtk-mutex.ko
+drm_display_helper.ko
+phy-mtk-mipi-dsi-drv.ko
+pwm-mtk-disp.ko
+pwm_bl.ko
+panel-ilitek-ili9806e.ko
+mediatek-drm.ko
 phy-mtk-tphy.ko
 phy-generic.ko
 musb_hdrc.ko
