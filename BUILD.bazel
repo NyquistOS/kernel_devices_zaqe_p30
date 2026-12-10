@@ -71,6 +71,8 @@ _MODULE_OUTS = [
     "drivers/regulator/mt6357-regulator.ko",
     "drivers/rtc/rtc-mt6397.ko",
     "drivers/soc/mediatek/mtk-infracfg.ko",
+    "drivers/soc/mediatek/mtk-mmsys.ko",
+    "drivers/soc/mediatek/mtk-mutex.ko",
     "drivers/soc/mediatek/mtk-pmic-wrap.ko",
     "drivers/usb/musb/mediatek.ko",
     "drivers/usb/musb/musb_hdrc.ko",

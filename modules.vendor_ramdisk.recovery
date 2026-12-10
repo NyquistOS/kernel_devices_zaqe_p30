@@ -2,6 +2,7 @@ clk-mt6765-mm.ko
 clk-mt6765-img.ko
 clk-mt6765-cam.ko
 clk-mt6765-vcodec.ko
+mtk-mmsys.ko
 mtk-eint.ko
 pinctrl-mtk-common-v2.ko
 pinctrl-paris.ko
