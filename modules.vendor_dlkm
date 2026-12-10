@@ -1,5 +1,9 @@
 rtc-mt6397.ko
 mtk-pmic-keys.ko
+matrix-keymap.ko
+mt6779-keypad.ko
+rotary_encoder.ko
+hynitron_cstxxx.ko
 mt6359-auxadc.ko
 kfifo_buf.ko
 industrialio-triggered-buffer.ko

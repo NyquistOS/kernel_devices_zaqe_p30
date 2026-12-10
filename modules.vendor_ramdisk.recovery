@@ -31,3 +31,4 @@ phy-generic.ko
 musb_hdrc.ko
 mediatek.ko
 mtk-pmic-keys.ko
+rotary_encoder.ko
