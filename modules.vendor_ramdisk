@@ -31,3 +31,5 @@ phy-mtk-tphy.ko
 phy-generic.ko
 musb_hdrc.ko
 mediatek.ko
+bq256xx_charger.ko
+fusb302.ko

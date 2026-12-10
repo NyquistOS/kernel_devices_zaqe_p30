@@ -31,6 +31,8 @@ phy-mtk-tphy.ko
 phy-generic.ko
 musb_hdrc.ko
 mediatek.ko
+bq256xx_charger.ko
+fusb302.ko
 mtk-pmic-keys.ko
 rotary_encoder.ko
 mt6577_auxadc.ko

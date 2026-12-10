@@ -82,6 +82,7 @@ _MODULE_OUTS = [
     "drivers/pinctrl/mediatek/pinctrl-mt6765.ko",
     "drivers/pinctrl/mediatek/pinctrl-mtk-common-v2.ko",
     "drivers/pinctrl/mediatek/pinctrl-paris.ko",
+    "drivers/power/supply/bq256xx_charger.ko",
     "drivers/pwm/pwm-mtk-disp.ko",
     "drivers/regulator/mt6357-regulator.ko",
     "drivers/rtc/rtc-mt6397.ko",
@@ -94,6 +95,7 @@ _MODULE_OUTS = [
     "drivers/usb/musb/mediatek.ko",
     "drivers/usb/musb/musb_hdrc.ko",
     "drivers/usb/phy/phy-generic.ko",
+    "drivers/usb/typec/tcpm/fusb302.ko",
     "drivers/video/backlight/pwm_bl.ko",
     "drivers/watchdog/mtk_wdt.ko",
 ]
