@@ -13,6 +13,9 @@ mt6357-regulator.ko
 cqhci.ko
 mmc_hsq.ko
 mtk-sd.ko
+mtk-smi.ko
+mtk_iommu.ko
+mtk-cmdq-mailbox.ko
 phy-mtk-tphy.ko
 phy-generic.ko
 musb_hdrc.ko
