@@ -1,3 +1,6 @@
 rtc-mt6397.ko
 mtk-pmic-keys.ko
 mt6359-auxadc.ko
+kfifo_buf.ko
+industrialio-triggered-buffer.ko
+msa311.ko
