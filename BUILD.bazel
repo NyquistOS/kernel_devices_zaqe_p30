@@ -54,6 +54,7 @@ _MODULE_OUTS = [
     "drivers/clk/mediatek/clk-mt6765-vcodec.ko",
     "drivers/cpufreq/mediatek-cpufreq.ko",
     "drivers/devfreq/mtk-cci-devfreq.ko",
+    "drivers/dma-buf/heaps/system_heap.ko",
     "drivers/gpu/drm/display/drm_display_helper.ko",
     "drivers/gpu/drm/mediatek/mediatek-drm.ko",
     "drivers/gpu/drm/panel/panel-ilitek-ili9806e.ko",
