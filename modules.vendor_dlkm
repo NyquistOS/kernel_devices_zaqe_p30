@@ -13,3 +13,6 @@ auxadc_thermal.ko
 clk-mt6765-mcu.ko
 mtk-cci-devfreq.ko
 mediatek-cpufreq.ko
+mtk-dvfsrc.ko
+mtk-dvfsrc-regulator.ko
+pvrsrvkm.ko

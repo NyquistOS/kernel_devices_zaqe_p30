@@ -20,7 +20,7 @@
 
 load("@rules_shell//shell:sh_binary.bzl", "sh_binary")
 load("//build/kernel/kleaf:fail.bzl", "fail_rule")
-load("//build/kernel/kleaf:kernel.bzl", "dtbo_image", "kernel_build")
+load("//build/kernel/kleaf:kernel.bzl", "dtbo_image", "kernel_build", "kernel_module")
 load("//common:bazel/modules.bzl", "get_gki_modules_list", "get_kunit_modules_list")
 
 # The module signing key: a PEM file with the private key and its X.509
@@ -81,8 +81,10 @@ _MODULE_OUTS = [
     "drivers/power/supply/bq256xx_charger.ko",
     "drivers/pwm/pwm-mtk-disp.ko",
     "drivers/regulator/mt6357-regulator.ko",
+    "drivers/regulator/mtk-dvfsrc-regulator.ko",
     "drivers/rtc/rtc-mt6397.ko",
     "drivers/soc/mediatek/mtk-cmdq-helper.ko",
+    "drivers/soc/mediatek/mtk-dvfsrc.ko",
     "drivers/soc/mediatek/mtk-infracfg.ko",
     "drivers/soc/mediatek/mtk-mmsys.ko",
     "drivers/soc/mediatek/mtk-mutex.ko",
@@ -102,6 +104,10 @@ kernel_build(
     outs = [
         ".config",
         "Image",
+        # The certificate of the module signing key. External modules are
+        # built with all outputs of this build (generate_btf), so their
+        # modules_install signs them with it.
+        "certs/signing_key.x509",
         "Image.gz",
         "System.map",
         "modules.builtin",
@@ -128,6 +134,18 @@ kernel_build(
     pre_defconfig_fragments = ["//common:arch/arm64/configs/zaqe_p30_gki.fragment"],
     strip_modules = True,
     trim_nonlisted_kmi = False,
+)
+
+# PowerVR GE8320 driver: Imagination's Rogue DDK, in vendor/imagination/rogue.
+# With BTF, the module is built with all outputs of the kernel build,
+# among them the certificate it is signed with.
+kernel_module(
+    name = "zaqe_p30_pvrsrvkm",
+    srcs = ["//vendor/imagination/rogue:sources"],
+    outs = ["pvrsrvkm.ko"],
+    generate_btf = True,
+    kernel_build = ":zaqe_p30",
+    makefile = ["//vendor/imagination/rogue:Makefile"],
 )
 
 # The SoC device tree in a DT table, for the vendor_boot dtb section. LK
@@ -159,6 +177,7 @@ sh_binary(
     args = [
         "--build",
         "$(rootpaths :zaqe_p30)",
+        "$(rootpaths :zaqe_p30_pvrsrvkm)",
         "--config",
         "$(rootpath :zaqe_p30/.config)",
         "--dtb",
@@ -171,6 +190,7 @@ sh_binary(
     data = _LISTS + [
         ":zaqe_p30",
         ":zaqe_p30/.config",
+        ":zaqe_p30_pvrsrvkm",
         ":zaqe_p30_dtb",
         ":zaqe_p30_dtbo",
     ],
