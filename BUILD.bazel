@@ -138,6 +138,7 @@ kernel_build(
 )
 
 # PowerVR GE8320 driver: Imagination's Rogue DDK, in vendor/imagination/rogue.
+# Its DVFS uses the devfreq governor of GED.
 # With BTF, the module is built with all outputs of the kernel build,
 # among them the certificate it is signed with.
 kernel_module(
@@ -147,6 +148,17 @@ kernel_module(
     generate_btf = True,
     kernel_build = ":zaqe_p30",
     makefile = ["//vendor/imagination/rogue:Makefile"],
+)
+
+# MediaTek's GPU extension device (GED), for MediaTek's graphics userspace
+# and the GPU's frequency policy, in vendor/mediatek/gpu.
+kernel_module(
+    name = "zaqe_p30_ged",
+    srcs = ["//vendor/mediatek/gpu:sources"],
+    outs = ["ged.ko"],
+    generate_btf = True,
+    kernel_build = ":zaqe_p30",
+    makefile = ["//vendor/mediatek/gpu:Makefile"],
 )
 
 # The SoC device tree in a DT table, for the vendor_boot dtb section. LK
@@ -178,6 +190,7 @@ sh_binary(
     args = [
         "--build",
         "$(rootpaths :zaqe_p30)",
+        "$(rootpaths :zaqe_p30_ged)",
         "$(rootpaths :zaqe_p30_pvrsrvkm)",
         "--config",
         "$(rootpath :zaqe_p30/.config)",
@@ -191,6 +204,7 @@ sh_binary(
     data = _LISTS + [
         ":zaqe_p30",
         ":zaqe_p30/.config",
+        ":zaqe_p30_ged",
         ":zaqe_p30_pvrsrvkm",
         ":zaqe_p30_dtb",
         ":zaqe_p30_dtbo",
