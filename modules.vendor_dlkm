@@ -5,6 +5,8 @@ mt6779-keypad.ko
 rotary_encoder.ko
 hynitron_cstxxx.ko
 mt6359-auxadc.ko
+thermal-generic-adc.ko
+mt6357_fuel_gauge.ko
 kfifo_buf.ko
 industrialio-triggered-buffer.ko
 msa311.ko
