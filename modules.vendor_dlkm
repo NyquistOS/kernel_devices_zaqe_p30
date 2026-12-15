@@ -20,3 +20,5 @@ mtk-dvfsrc-regulator.ko
 system_heap.ko
 ged.ko
 pvrsrvkm.ko
+mtk-connsys.ko
+btmtkconnsys.ko

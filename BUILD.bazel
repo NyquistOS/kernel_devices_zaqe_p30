@@ -47,6 +47,7 @@ _DTBO = "arch/arm64/boot/dts/mediatek/mt6765-zaqe-p30-lk.dtbo"
 # order are set by the modules.* lists of this package.
 _MODULE_OUTS = [
     # keep sorted
+    "drivers/bluetooth/btmtkconnsys.ko",
     "drivers/clk/mediatek/clk-mt6765-cam.ko",
     "drivers/clk/mediatek/clk-mt6765-img.ko",
     "drivers/clk/mediatek/clk-mt6765-mcu.ko",
@@ -85,6 +86,7 @@ _MODULE_OUTS = [
     "drivers/regulator/mt6357-regulator.ko",
     "drivers/regulator/mtk-dvfsrc-regulator.ko",
     "drivers/rtc/rtc-mt6397.ko",
+    "drivers/soc/mediatek/connsys/mtk-connsys.ko",
     "drivers/soc/mediatek/mtk-cmdq-helper.ko",
     "drivers/soc/mediatek/mtk-dvfsrc.ko",
     "drivers/soc/mediatek/mtk-infracfg.ko",
