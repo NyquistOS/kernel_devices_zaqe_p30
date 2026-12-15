@@ -22,3 +22,9 @@ ged.ko
 pvrsrvkm.ko
 mtk-connsys.ko
 btmtkconnsys.ko
+cfg80211.ko
+mac80211.ko
+mt76.ko
+mt76-connac-lib.ko
+mt7615-common.ko
+mt7615e.ko
