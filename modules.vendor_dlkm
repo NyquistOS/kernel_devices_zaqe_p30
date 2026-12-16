@@ -28,3 +28,4 @@ mt76.ko
 mt76-connac-lib.ko
 mt7615-common.ko
 mt7615e.ko
+mtk-atf-log.ko

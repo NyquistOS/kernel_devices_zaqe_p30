@@ -5,6 +5,7 @@ clk-mt6765-vcodec.ko
 mtk-cmdq-mailbox.ko
 mtk-cmdq-helper.ko
 mtk-mmsys.ko
+reboot-mode.ko
 mtk_wdt.ko
 mtk-pmic-wrap.ko
 mt6397.ko
