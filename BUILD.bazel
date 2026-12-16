@@ -74,6 +74,15 @@ _MODULE_OUTS = [
     "drivers/iommu/mtk_iommu.ko",
     "drivers/mailbox/mtk-cmdq-mailbox.ko",
     "drivers/memory/mtk-smi.ko",
+    "drivers/media/platform/mediatek/vcodec/common/mtk-vcodec-common.ko",
+    "drivers/media/platform/mediatek/vcodec/common/mtk-vcodec-dbgfs.ko",
+    "drivers/media/platform/mediatek/vcodec/decoder/mtk-vcodec-dec.ko",
+    "drivers/media/platform/mediatek/vcodec/decoder/mtk-vcodec-dec-hw.ko",
+    # Built along with the decoder; MT6765's encoder is not supported, so
+    # it is not installed.
+    "drivers/media/platform/mediatek/vcodec/encoder/mtk-vcodec-enc.ko",
+    "drivers/media/v4l2-core/v4l2-h264.ko",
+    "drivers/media/v4l2-core/v4l2-vp9.ko",
     "drivers/mfd/mt6397.ko",
     "drivers/mmc/host/cqhci.ko",
     "drivers/mmc/host/mmc_hsq.ko",

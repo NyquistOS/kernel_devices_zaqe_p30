@@ -37,3 +37,9 @@ snd-soc-mt6357-accdet.ko
 snd-soc-es9018k2m.ko
 snd-soc-wsp6580q.ko
 mt6765-mt6357.ko
+v4l2-h264.ko
+v4l2-vp9.ko
+mtk-vcodec-common.ko
+mtk-vcodec-dbgfs.ko
+mtk-vcodec-dec-hw.ko
+mtk-vcodec-dec.ko
