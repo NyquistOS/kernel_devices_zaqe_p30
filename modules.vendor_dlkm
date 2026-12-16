@@ -29,3 +29,11 @@ mt76-connac-lib.ko
 mt7615-common.ko
 mt7615e.ko
 mtk-atf-log.ko
+clk-mt6765-audio.ko
+snd-soc-mtk-common.ko
+snd-soc-mt6765-afe.ko
+snd-soc-mt6357.ko
+snd-soc-mt6357-accdet.ko
+snd-soc-es9018k2m.ko
+snd-soc-wsp6580q.ko
+mt6765-mt6357.ko

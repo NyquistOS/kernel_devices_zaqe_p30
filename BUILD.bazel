@@ -48,6 +48,7 @@ _DTBO = "arch/arm64/boot/dts/mediatek/mt6765-zaqe-p30-lk.dtbo"
 _MODULE_OUTS = [
     # keep sorted
     "drivers/bluetooth/btmtkconnsys.ko",
+    "drivers/clk/mediatek/clk-mt6765-audio.ko",
     "drivers/clk/mediatek/clk-mt6765-cam.ko",
     "drivers/clk/mediatek/clk-mt6765-img.ko",
     "drivers/clk/mediatek/clk-mt6765-mcu.ko",
@@ -109,6 +110,13 @@ _MODULE_OUTS = [
     "drivers/watchdog/mtk_wdt.ko",
     "net/mac80211/mac80211.ko",
     "net/wireless/cfg80211.ko",
+    "sound/soc/codecs/snd-soc-es9018k2m.ko",
+    "sound/soc/codecs/snd-soc-mt6357.ko",
+    "sound/soc/codecs/snd-soc-mt6357-accdet.ko",
+    "sound/soc/codecs/snd-soc-wsp6580q.ko",
+    "sound/soc/mediatek/common/snd-soc-mtk-common.ko",
+    "sound/soc/mediatek/mt6765/mt6765-mt6357.ko",
+    "sound/soc/mediatek/mt6765/snd-soc-mt6765-afe.ko",
 ]
 
 kernel_build(
