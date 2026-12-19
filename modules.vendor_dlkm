@@ -43,3 +43,10 @@ mtk-vcodec-common.ko
 mtk-vcodec-dbgfs.ko
 mtk-vcodec-dec-hw.ko
 mtk-vcodec-dec.ko
+ffa-core.ko
+ffa-module.ko
+trusty-core.ko
+trusty-ffa.ko
+trusty-log.ko
+trusty-virtio.ko
+trusty-ipc.ko
